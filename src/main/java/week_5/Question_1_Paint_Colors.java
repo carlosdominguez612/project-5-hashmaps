@@ -13,7 +13,8 @@ import java.util.Map;
 public class Question_1_Paint_Colors {
     
     public static void main(String[] args) {
-        
+
+        // Creating empty HashMap then adding key-value pairs
         Map<String, String> paintColors = new HashMap<>();
         paintColors.put("Kitchen", "Light Blue");
         paintColors.put("Dining Room", "Yellow");
@@ -21,7 +22,8 @@ public class Question_1_Paint_Colors {
         paintColors.put("Bedroom 1", "Purple");
         paintColors.put("Bedroom 2", "Green");
         
-        // TODO add another key-value pair to your map. "Bedroom 3" will be painted "Yellow".
+        // new key-value pair. "Bedroom 3" will be painted "Yellow".
+        paintColors.put("Bedroom 3", "Yellow");
     
         // Should print "Kitchen color: Light Blue"
         System.out.println("Kitchen color: " + getKitchenColor(paintColors));
@@ -33,18 +35,23 @@ public class Question_1_Paint_Colors {
     
     
     public static String getKitchenColor(Map<String, String> paintColors) {
-        // TODO return the value for the key "Kitchen" in the paintColors HashMap
-        
-        return null;    // TODO delete and replace with your code
+        // return the value for the key "Kitchen" in the paintColors HashMap
+        return paintColors.get("Kitchen");
+
     }
     
     public static int howManyYellowRooms(Map<String, String> paintColors) {
     
-        // TODO count how many values are the String "Yellow" in the paintColors HashMap, and return this number.
-        
-        return -1;    // TODO delete and replace with your code
+        // Counting number of values that are "Yellow" in the paintColors HashMap, and returning count.
+        int count = 0;
+
+        // looping through each value-pair
+        for (String color : paintColors.keySet()) {
+            if (paintColors.get(color).equals("Yellow")) { // if value of key .equals("Yellow"), then...
+                count++; // do this
+            }
+        }
+        return count;
     }
-    
-    
     
 }
