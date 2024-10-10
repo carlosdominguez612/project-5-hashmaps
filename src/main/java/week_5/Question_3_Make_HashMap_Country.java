@@ -1,5 +1,6 @@
 package week_5;
 
+import java.util.HashMap;
 import java.util.Map;
 
 import static input.InputUtils.stringInput;
@@ -92,8 +93,14 @@ public class Question_3_Make_HashMap_Country {
 
         // TODO DON'T WRITE 100s of statements to add individual codes and names!
         //  One way to solve this problem is with a loop.
-        
-        return null;  // TODO delete and replace with your solution
+
+        Map<String, String> codesAndNames = new HashMap<>();
+
+        for (int i = 0; i < codes.length; i++) {
+            codesAndNames.put(codes[i], names[i]);
+        }
+
+        return codesAndNames;  // TODO delete and replace with your solution
     }
 
 
@@ -102,12 +109,17 @@ public class Question_3_Make_HashMap_Country {
         // Search the countryCodes map for the country's code.
         // As always, use the method's parameters.
 
-        // TODO Return the country name value for the code key, given by the code parameter
+        // empty String variable
+        String result = "";
 
-        // TODO Return the exact string "Code not found" if the country code is NOT in the Map.
-        //  You should use this exact string.
+        if (countryCodes.containsKey(code)) { // if HashMap contains key "code" (user input)
+            result = countryCodes.get(code); // get the value of the key and overwrite empty String variable
+        } else {
+            result = "Code not found"; /* else, if HashMap does not contain key "code", then overwrite String variable
+                                         with "Code not found"*/
+        }
 
-         return null;   // TODO delete and replace with your solution
+        return result; // return overwritten String variable to main method
     }
     
     
