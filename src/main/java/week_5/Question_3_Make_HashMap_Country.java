@@ -91,16 +91,17 @@ public class Question_3_Make_HashMap_Country {
         
         // Repeat for the rest of the codes and names.
 
-        // TODO DON'T WRITE 100s of statements to add individual codes and names!
-        //  One way to solve this problem is with a loop.
-
+        // Creating new codeAndNames HashMap
         Map<String, String> codesAndNames = new HashMap<>();
 
+        /*Using for loop to go through all the elements in codes list, which matches
+        * one-to-one with names list. While going through the elements, add each element
+        * of each list to the codesAndNames HashMap by using the index of that element.*/
         for (int i = 0; i < codes.length; i++) {
             codesAndNames.put(codes[i], names[i]);
         }
 
-        return codesAndNames;  // TODO delete and replace with your solution
+        return codesAndNames; // return, now filled in, HashMap to main method
     }
 
 
