@@ -1,5 +1,6 @@
 package week_5;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -51,21 +52,34 @@ public class Question_2_Lake_Quality {
 
     public static void updateClarity(Map<String, Double> lakeClarities, String lake, double clarity) {
         
-        // TODO add the new lake (key) and clarity (value) to lakeClarities HashMap.
+
         // If the lake name is already in the HashMap, then overwrite the previous clarity value with the new clarity.
         // you don't need to return anything. (Make sure you know why?)
+
+        // adding to HashMap or updating existing values
+        lakeClarities.put(lake, clarity);
         
     }
     
     public static List<String> getSwimmingLakes(Map<String, Double> lakeClarities, double minClarity) {
         
-        // TODO create and return a list of lakes with clarity at or above minClarity.
+
         // Example: if lakeClarities = {"Nokomis"=2.3, "Como"=4.9, "Harriet"=4.0, "Bde Maka Ska"=5.2}
         // and minClarity = 4.0
         // Return a list of ["Como", "Harriet", "Bde Maka Ska"]
         // The order of lakes in this list is not important.
+
+        // new empty ArrayList that will hold String lake values
+        List<String> swimmingLakes = new ArrayList<>();
+
+        for (String lakeClarity : lakeClarities.keySet()) { // loop through each String key (lake) in HashMap
+            double distance = lakeClarities.get(lakeClarity); // new variable that holds the value of key
+            if (distance >= minClarity) { // if value is greater than or equal to minClarity (4.0), then...
+                swimmingLakes.add(lakeClarity); // add key (lake) to ArrayList
+            }
+        }
         
-        return null;   // TODO delete and replace with your code.
+        return swimmingLakes; // return ArrayList to main method
         
     }
 
