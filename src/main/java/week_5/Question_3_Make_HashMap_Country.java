@@ -73,12 +73,7 @@ public class Question_3_Make_HashMap_Country {
     }
     
     public static Map<String, String> createCountryCodesMap(String[] codes, String[] names) {
-        
-        // TODO Use the codes and names array parameters to create a HashMap.
-        //   codes contains country codes.
-        //   names contains country names.
-        // TODO each country code will be a key
-        // TODO the corresponding country name will be the value for the country code key
+
 
         // The arrays are in order - so that the first element of the codes array relates
         // to the first element of the names array.
