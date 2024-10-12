@@ -170,8 +170,6 @@ public class Question_4_Camping_Reservations {
         }
         System.out.println("These are the matching sites: " + matchingSites); //Can be removed, but using as a way to check for valid results
 
-
-
         return matchingSites;
 
     }
