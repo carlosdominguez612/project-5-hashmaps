@@ -1,6 +1,7 @@
 package week_5;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -94,7 +95,7 @@ public class Question_4_Camping_Reservations {
     
     static List<String> getMatchingSites(String siteType, boolean needWater) {
 
-        //TODO search the siteInfo Map (the global variable) and return a List of
+        // search the siteInfo Map (the global variable) and return a List of
         // sites that match the search criteria AND are available.
         //
         // For example, if the user wants an RV campsite and wants water, then campsite "1" and "2" and "8" and "10" match,
@@ -108,8 +109,71 @@ public class Question_4_Camping_Reservations {
         //
         // Notice that the site names are String data, not int values.
 
-        return null;  // TODO replace with your code.
+
+        /* List of sites that have availability set to "AVAILABLE"
+         not to be confused with all_year availability.
+         Using this as a check to verify results*/
+        List<String> availableSites = new ArrayList<>();
+
+        /*The following for-loop and nested for-loop are used for adding the sites where
+        * availability is set to "Available" - to the availableSites ArrayList*/
+        for (String siteName : siteInfo.keySet()) { // loop through the key-values of siteInfo HashMap
+            Map<String, String> oneSiteDetails = siteInfo.get(siteName); // store as Map<> type the values of each key in siteInfo HashMap - in new variable.
+                                                                        // The values so happen to be the individual nested HashMaps
+                                                                        // now you can deal with individual nested HashMaps
+
+            // nested for-loop to go through each key-value pair of individual nested HashMap
+            for (String available : oneSiteDetails.keySet()) {
+                if (oneSiteDetails.get("availability").equals("AVAILABLE")) { // if the value of the key "availability"
+                                                                            // is equal to "AVAILABLE"...
+
+                    availableSites.add(siteName); // ...Do this. Add the key (which is the site number) to the
+                                                // availableSites ArrayList
+
+                    break; // break to add key only once to the list
+                }
+            }
+        }
+        System.out.println("These are the available sites: " + availableSites); // Can be removed, but using as a way to check for valid results
+
+        /* List of sites that are available AND match the search criteria*/
+        List<String> matchingSites = new ArrayList<>();
+
+        /*The following for-loop and nested for-loop are used for adding the sites where
+         * type is equal to siteType (user input) and has_water is equal to needWater (user input) - to the searchCriteria ArrayList*/
+        for (String siteName : siteInfo.keySet()) { // loop through the key-values of siteInfo HashMap
+            Map<String, String> oneSiteDetails = siteInfo.get(siteName); // store as Map<> type the values of each key in siteInfo HashMap - in new variable
+            // the values so happen to be the individual nested HashMaps
+            // now you can deal with individual nested HashMaps
+
+            if (needWater) {
+            for (String available : oneSiteDetails.keySet()) {
+                if (oneSiteDetails.get("type").equals(siteType) &&
+                    oneSiteDetails.get("has_water").equals("YES") &&
+                        oneSiteDetails.get("availability").equals("AVAILABLE")) {
+                            matchingSites.add(siteName);
+                            break;
+                        }
+                    }
+                }
+            if (!needWater) {
+                for (String available : oneSiteDetails.keySet()) {
+                    if (oneSiteDetails.get("type").equals(siteType) &&
+                        oneSiteDetails.get("has_water").equals("NO") &&
+                        oneSiteDetails.get("availability").equals("AVAILABLE")) {
+                        matchingSites.add(siteName);
+                        break;
+                    }
+                }
+            }
+
+        }
+        System.out.println("These are the matching sites: " + matchingSites); //Can be removed, but using as a way to check for valid results
+
+
+
+        return matchingSites;
 
     }
-    
+
 }
