@@ -156,6 +156,7 @@ public class Question_4_Camping_Reservations {
                         }
                     }
                 }
+
             if (!needWater) {
                 for (String available : oneSiteDetails.keySet()) {
                     if (oneSiteDetails.get("type").equals(siteType) &&
