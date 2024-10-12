@@ -146,24 +146,26 @@ public class Question_4_Camping_Reservations {
             // the values so happen to be the individual nested HashMaps
             // now you can deal with individual nested HashMaps
 
+            // if user enters yes or y for needWater
             if (needWater) {
             for (String available : oneSiteDetails.keySet()) {
-                if (oneSiteDetails.get("type").equals(siteType) &&
-                    oneSiteDetails.get("has_water").equals("YES") &&
-                        oneSiteDetails.get("availability").equals("AVAILABLE")) {
-                            matchingSites.add(siteName);
-                            break;
+                if (oneSiteDetails.get("type").equals(siteType) && // if value of type is equal to rv or tent (user input)
+                    oneSiteDetails.get("has_water").equals("YES") && //user entered yes or y
+                        oneSiteDetails.get("availability").equals("AVAILABLE")) { // if value of availability is "AVAILABLE"
+                            matchingSites.add(siteName); // add site to matchingSites ArrayList
+                            break; // break to add site only once to list.
                         }
                     }
                 }
 
+            // if user enters no or n for needWater
             if (!needWater) {
                 for (String available : oneSiteDetails.keySet()) {
-                    if (oneSiteDetails.get("type").equals(siteType) &&
-                        oneSiteDetails.get("has_water").equals("NO") &&
-                        oneSiteDetails.get("availability").equals("AVAILABLE")) {
-                        matchingSites.add(siteName);
-                        break;
+                    if (oneSiteDetails.get("type").equals(siteType) && // if value of type is equal to rv or tent (user input)
+                        oneSiteDetails.get("has_water").equals("NO") && //user entered yes or y
+                        oneSiteDetails.get("availability").equals("AVAILABLE")) { // if value of availability is "AVAILABLE"
+                        matchingSites.add(siteName); // add site to matchingSites ArrayList
+                        break; // break to add site only once to list.
                     }
                 }
             }
@@ -171,7 +173,7 @@ public class Question_4_Camping_Reservations {
         }
         System.out.println("These are the matching sites: " + matchingSites); //Can be removed, but using as a way to check for valid results
 
-        return matchingSites;
+        return matchingSites; // return matchingSites ArrayList to main method
 
     }
 
