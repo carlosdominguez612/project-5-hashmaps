@@ -11,7 +11,8 @@ import static input.InputUtils.*;
   *  This program contains an example set of data about individual campsites for one day at a campground.
   *  People who want to stay at a campsite can make reservations. 
   *  This program will search the campsite data and return a list of sites that match a user's search criteria, 
-  *  and are available.   
+  *  and are available.
+  *
   *  
   *  In this program, the user will enter information about the type of campsite they want, and 
   *  your program will search for matching campsites, and return a list of campsites that are available. 
